@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
 </p>
 
-> **Ouser** — OSINT Username Scanner
+> **Ouser** — Public Username Presence Check
 
 ---
 
@@ -18,20 +18,18 @@
 
 ## 📌 Overview
 
-
-Ouser is an offline, read-only local user, group and account-policy auditor that parses /etc/passwd, /etc/shadow, /etc/group and login.defs to assess identity hygiene. It flags UID 0 duplicates, empty or weak password hashes, stale and never-expiring accounts, orphaned files and risky sudo/group membership. Findings are mapped to CWE and MITRE ATT&CK, scored and graded, and exported as TXT, Markdown, JSON, CSV or SARIF.
+Ouser checks whether a username has a public profile on a saved list of sites. It probes each site concurrently, reports confirmed pages, and produces a confidence card that rates the quality of the evidence for the last scan. Single and batch scans are available from the menu or the command line, and results are saved privately as JSON and TXT.
 
 ---
 
 ## ✨ Features
 
-
-- Parsers for /etc/passwd, /etc/shadow, /etc/group, /etc/gshadow and login.defs
-- Duplicate UID 0 / privileged-account detection and system-vs-human account classification
-- Password-hygiene checks: empty/locked/weak hashes, aging, expiry and never-expiring accounts
-- Group and sudo membership review for over-privileged users
-- Shell/home-directory and orphaned-file hygiene checks
-- CWE+ATT&CK mapping, offline --root trees, score/grade and TXT/MD/JSON/CSV/SARIF export
+- Single scan of one username across the saved site list
+- Batch scan of up to 100 usernames from a file
+- Concurrent checks (1 to 20 threads)
+- Confidence card that rates the evidence quality of the last scan
+- View last results and export them to JSON + TXT
+- Command-line mode: --scan, --card, -o and --threads
 
 ---
 
@@ -44,12 +42,11 @@ Ouser is an offline, read-only local user, group and account-policy auditor that
 
 ## 🚀 Usage
 
-
 ```bash
-./Ouser --scan -f sarif -o users.sarif
-./Ouser --passwd /etc/passwd --shadow /etc/shadow
-./Ouser -r /mnt/image --fail-on high --json
-./Ouser --demo
+./Ouser
+./Ouser --scan johndoe
+./Ouser --card johndoe
+./Ouser --scan johndoe -o ./reports --threads 10
 ./Ouser --help
 ```
 
