@@ -1,92 +1,94 @@
-# 🦉 Ouser
+<h1 align="center">🦉 Ouser</h1>
+
+<p align="center"><b>OSINT Username Scanner</b><br/>
+username · OSINT · profile presence · 70+ sites · confidence card · private export</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OReconnaissance-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ORecon-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **Ouser** — Public Username Presence Check
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **For OSINT research and authorized use ONLY.** Do **not** use Ouser for
+> stalking, harassment or any unlawful tracking. You are solely responsible for
+> how you use it.
 
 ## 📌 Overview
 
-Ouser checks whether a username has a public profile on a saved list of sites. It probes each site concurrently, reports confirmed pages, and produces a confidence card that rates the quality of the evidence for the last scan. Single and batch scans are available from the menu or the command line, and results are saved privately as JSON and TXT.
+Ouser checks whether a username has a **public profile page** across 70+ sites —
+social networks, video, blogging, dev/tech, creative, music, gaming and
+commerce platforms. It does **not** guess: a hit is confirmed only when the page
+stays on that username and the site's missing-profile text is absent.
 
----
+The judge is deliberately strict. A `404` or a missing-profile marker is **not**
+a hit. `401`, `403`, `429` and `5xx` are reported as **blocked**, not as a
+profile. A redirect away from the username is **not** a hit. Pages that only
+match on status, with no body fingerprint, are flagged **unverified** rather
+than confirmed — so the result you get is evidence, not noise.
+
+Every scan ends with a **confidence card** that grades the quality of the
+evidence (A–F) from how many sites actually answered, and reports can be
+exported to **JSON and TXT** in a private, `0600`-permissioned folder under
+`~/.local/share/ouser/reports`.
+
+## 💭 Why I built this
+
+Most username checkers call a name "found" the moment a page returns `200`, which
+is how you end up with dozens of false hits on sites that answer `200` for every
+possible name. I wanted the opposite: a scanner that treats a hit as a claim it
+has to justify — same username on the final URL, no missing-profile text, not a
+block page — and that tells me honestly how much it could and couldn't verify.
 
 ## ✨ Features
 
-- Single scan of one username across the saved site list
-- Batch scan of up to 100 usernames from a file
-- Concurrent checks (1 to 20 threads)
-- Confidence card that rates the evidence quality of the last scan
-- View last results and export them to JSON + TXT
-- Command-line mode: --scan, --card, -o and --threads
+- **70+ sites** — social, video, blog, dev, creative, music, gaming, commerce
+- **Strict judge** — rejects 404s, missing-profile text, redirects and blocks
+- **Confidence card** — A–F grade on the evidence quality of each scan
+- **Single & batch** — one username, or up to 100 names from a file
+- **Threaded** — concurrent checks (1–20) with a live progress bar
+- **Private export** — JSON + TXT in a `0700`/`0600` report folder
+- **Clean exits** — Ctrl-C stops a scan and still shows partial results
+- Interactive menu and full CLI
 
----
+## 📥 Install
 
-## ⚙️ Requirements
+```bash
+git clone https://github.com/owlsecx/Ouser.git
+cd Ouser
+pip install .           # installs the `Ouser` command
+# or: python3 -m ouser
+```
 
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+Needs [`requests`](https://pypi.org/project/requests/) for the HTTP checks
+(`pip install .[http]`); everything else is the standard library.
 
 ## 🚀 Usage
 
 ```bash
-./Ouser
-./Ouser --scan johndoe
-./Ouser --card johndoe
-./Ouser --scan johndoe -o ./reports --threads 10
-./Ouser --help
+Ouser                          # interactive menu
+Ouser --scan owluser            # check one username and save a report
+Ouser --card owluser            # check one username and print the card
+Ouser --scan owluser --threads 15 -o ./reports
+Ouser --version
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`ouser/`): `constants`, `colours`, `clock`, `ui`, `banner`,
+`help_text`, `screen`, `username`, `paths`, `judge`, `confidence`, `sites`,
+`deps`, `scan`, `summary`, `export`, `store`, `interactive`, `menu`, `signals`,
+`cli` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./Ouser --help   # watch every network call
-firejail --net=none ./Ouser --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

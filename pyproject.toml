@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ouser"
+version = "1.0"
+description = "OSINT username scanner — checks public profile presence for one or many usernames across 70+ social, video, blogging, dev, creative, music, gaming and commerce sites, with a strict profile judge (rejects 404s, missing-profile text, redirects and blocks), an evidence-quality confidence card, and private JSON + TXT report export"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["osint", "username", "reconnaissance", "social-media", "profile", "footprint", "investigation", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Internet",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+Ouser = "ouser.entry_point:main"
+
+[project.optional-dependencies]
+http = ["requests"]
+
+[tool.setuptools]
+packages = ["ouser"]
