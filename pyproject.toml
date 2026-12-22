@@ -8,7 +8,7 @@ version = "1.0"
 description = "OSINT username scanner — checks public profile presence for one or many usernames across 70+ social, video, blogging, dev, creative, music, gaming and commerce sites, with a strict profile judge (rejects 404s, missing-profile text, redirects and blocks), an evidence-quality confidence card, and private JSON + TXT report export"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["osint", "username", "reconnaissance", "social-media", "profile", "footprint", "investigation", "owlsec"]
 classifiers = [
