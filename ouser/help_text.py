@@ -13,9 +13,8 @@ def show_help():
     sections = [
         ("DESCRIPTION", [
             "Ouser checks the existing public profile pages",
-            "for one username. A hit is confirmed only when",
-            "the page stays on that name and the site's",
-            "missing-profile text is absent.",
+            "for one username. Every hit is cross-checked: the",
+            "same site is asked for a name that nobody has.",
         ]),
         ("MAIN MENU", [
             "[1]  Single Scan     — Scan one username",
@@ -23,19 +22,23 @@ def show_help():
             "[3]  Last Results    — View last scan results",
             "[4]  Export Results  — Save last results",
             "[5]  Confidence Card — Evidence quality of last scan",
+            "[6]  Site List       — Show sites, or use your own",
             "[H]  Help            — This help page",
             "[0]  Exit",
         ]),
         ("DETECTION METHOD", [
-            "404, or the missing-profile text, is not a hit.",
+            "404, or a page without the name, is not a hit.",
             "403, 429, and 500 are blocked, not a profile.",
-            "A redirect away from the username is not a hit.",
-            "Status-only pages are unverified, not confirmed.",
+            "Confirmed: the site refuses the invented name, or",
+            "only the real page has the username in its title.",
+            "Unverified: the same answer for both names.",
         ]),
         ("OUTPUT", [
             "Live results printed during scan",
             "Confidence card at the end of a scan",
-            "Export to JSON and TXT",
+            "Export to JSON, TXT and HTML",
+            "An interrupted batch can go on later",
+            "Terminal use: Ouser --help",
             "Private folder ~/.local/share/ouser/reports",
         ]),
         ("ETHICAL USE", [

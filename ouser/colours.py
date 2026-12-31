@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import os
+import sys
+
 class C:
     RED     = "\033[91m"
     GREEN   = "\033[92m"
@@ -13,5 +16,8 @@ class C:
     DIM     = "\033[2m"
     ORANGE  = "\033[38;5;208m"
 
+USE_COLOR = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
+
+
 def color(text, clr):
-    return clr + str(text) + C.RESET
+    return clr + str(text) + C.RESET if USE_COLOR else str(text)

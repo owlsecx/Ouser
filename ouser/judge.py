@@ -1,33 +1,53 @@
 from __future__ import annotations
 
-from typing import Optional
+import html
+import re
+from typing import NamedTuple, Optional, Tuple
 
-from .constants import _STATUS_MARKERS
 
-def judge_profile(
-    username: str,
-    status_code: Optional[int],
-    body: str,
-    final_url: str,
-    error_str: str,
-) -> str:
-    if status_code is None:
+class Answer(NamedTuple):
+    """What a site says about one name."""
+    code:  Optional[int]
+    url:   str
+    text:  str
+
+    @property
+    def title(self) -> str:
+        found = re.search(r"(?is)<title[^>]*>(.*?)</title>", self.text)
+        return re.sub(r"\s+", " ", html.unescape(found.group(1))).strip() if found else ""
+
+
+def _contains(name: str, text: str) -> bool:
+    """The whole name, not a part of a longer word."""
+    return re.search(rf"(?<![A-Za-z0-9]){re.escape(name)}(?![A-Za-z0-9])", text or "", re.IGNORECASE) is not None
+
+
+def judge_profile(username: str, answer: Answer, missing: str) -> str:
+    """ERROR, BLOCKED, NOT FOUND or CLAIMED (it looks like a page of this user)."""
+    if answer.code is None:
         return "ERROR"
-    code = int(status_code)
-    if code == 404:
+    if answer.code in (400, 404, 410):
         return "NOT FOUND"
-    if code in (401, 403, 429) or code >= 500:
+    if answer.code != 200:
         return "BLOCKED"
-    if code != 200:
+    if not _contains(username, answer.url) and not _contains(username, answer.text):
         return "NOT FOUND"
-    user = username.lower()
-    final = (final_url or "").lower()
-    text = (body or "")[:262144].lower()
-    if user not in final and user not in text:
-        return "NOT FOUND"
-    marker = (error_str or "").strip().lower()
-    if marker in _STATUS_MARKERS:
-        return "WEAK"
+    marker, text = missing.strip().lower(), answer.text.lower()
+    if marker.startswith("+"):
+        return "CLAIMED" if marker[1:] in text else "NOT FOUND"
     if marker and marker in text:
         return "NOT FOUND"
-    return "CONFIRMED"
+    return "CLAIMED"
+
+
+def cross_check(username: str, answer: Answer, other: Answer, other_name: str, missing: str) -> Tuple[str, str]:
+    """(CONFIRMED or WEAK, reason). The site was also asked for a name that
+    nobody has: many sites answer 200 for every name."""
+    verdict = judge_profile(other_name, other, missing)
+    if verdict == "NOT FOUND":
+        return "CONFIRMED", "the site refuses a name that nobody has"
+    if verdict != "CLAIMED":
+        return "WEAK", "the site did not answer the cross-check"
+    if answer.title != other.title and _contains(username, answer.title):
+        return "CONFIRMED", "the title of the page names this user"
+    return "WEAK", "the site answers the same for a name that nobody has"

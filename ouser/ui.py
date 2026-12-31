@@ -3,7 +3,10 @@ from __future__ import annotations
 from .colours import C, color
 
 def pause():
-    input(color("\n  [↩] Press Enter to continue...", C.YELLOW))
+    try:
+        input(color("\n  [↩] Press Enter to continue...", C.YELLOW))
+    except EOFError:
+        print()
 
 def print_header(title: str):
     print()

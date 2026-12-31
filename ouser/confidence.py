@@ -16,7 +16,8 @@ def confidence_card(username: str, results: List[Dict]) -> Dict:
         status = item.get("status", "ERROR")
         counts[status] = counts.get(status, 0) + 1
     finished = len(results)
-    bad = counts["BLOCKED"] + counts["ERROR"] + counts["TIMEOUT"]
+    # a site that says the same about every name is no evidence either
+    bad = counts["BLOCKED"] + counts["ERROR"] + counts["TIMEOUT"] + counts["WEAK"]
     score = 0 if finished == 0 else round(100 * (finished - bad) / finished)
     if score >= 90:
         letter = "A"
@@ -31,8 +32,8 @@ def confidence_card(username: str, results: List[Dict]) -> Dict:
     notes: List[str] = []
     if counts["CONFIRMED"] == 0:
         notes.append("No confirmed page for this username")
-    if counts["CONFIRMED"] == 0 and counts["WEAK"]:
-        notes.append("Unverified hits have no body fingerprint")
+    if counts["WEAK"]:
+        notes.append(f"{counts['WEAK']} site(s) answer the same for a name that nobody has")
     if counts["BLOCKED"]:
         notes.append(f"{counts['BLOCKED']} site(s) blocked the check")
     if counts["ERROR"] or counts["TIMEOUT"]:

@@ -23,6 +23,8 @@ def _print_hit_group(title: str, rows_in: List[Dict], mark: str, mark_color: str
                   color(item["name"].ljust(18), C.WHITE + C.BOLD) +
                   color(code_str.ljust(7), C.CYAN) +
                   color(item["url"], C.DIM))
+            if item.get("reason") and item["status"] == "WEAK":
+                print("  " + color("│", C.YELLOW) + " " * 27 + color(item["reason"], C.DIM))
 
 
 def print_card(username: str, results: List[Dict]) -> Dict:

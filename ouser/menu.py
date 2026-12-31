@@ -6,7 +6,7 @@ from .banner import banner
 from .clock import now_str
 from .colours import C, color
 from .help_text import show_help
-from .interactive import module_batch_scan, module_card, module_export, module_last_results, module_single_scan
+from .interactive import module_batch_scan, module_card, module_export, module_last_results, module_single_scan, module_sites
 from .screen import clear
 from .ui import err, pause
 
@@ -26,9 +26,11 @@ def main_menu():
             ("3", "Last Results     ",
              "View results from last scan",             C.CYAN),
             ("4", "Export Results   ",
-             "Save last results to JSON + TXT",         C.CYAN),
+             "Save last results: JSON, TXT, HTML",         C.CYAN),
             ("5", "Confidence Card  ",
              "Evidence quality of the last scan",       C.YELLOW),
+            ("6", "Site List        ",
+             "Show the sites, or use your own list",    C.YELLOW),
         ]
         for num, name, desc, clr in items:
             print("  " + color(f"[{num}]", clr) + "  " +
@@ -42,11 +44,7 @@ def main_menu():
         print()
         print(color("─" * 62, C.CYAN))
 
-        try:
-            choice = input(color("\n  [»] Select option: ", C.YELLOW)).strip().upper()
-        except EOFError:
-            print(color("\n  [✔] Goodbye — owlsec.org  🦉\n", C.GREEN))
-            sys.exit(0)
+        choice = input(color("\n  [»] Select option: ", C.YELLOW)).strip().upper()
 
         if choice == "0":
             print(color("\n  [✔] Goodbye — owlsec.org  🦉\n", C.GREEN))
@@ -63,6 +61,8 @@ def main_menu():
             module_export();      pause()
         elif choice == "5":
             module_card();        pause()
+        elif choice == "6":
+            module_sites();       pause()
         else:
             err("Invalid option. Type H for help.")
             pause()

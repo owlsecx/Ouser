@@ -9,4 +9,4 @@ def _on_sigint(_signum, _frame):
     _stop_flag.set()
     if not _scanning.is_set():
         print(color("\n\n  [!] Interrupted — owlsec.org\n", C.YELLOW))
-        sys.exit(0)
+        sys.exit(130)
