@@ -19,7 +19,7 @@ username · OSINT · profile presence · 70+ sites · confidence card · private
 
 ---
 
-> ⚠️ **For OSINT research and authorized use ONLY.** Do **not** use Ouser for
+> ⚠️ **AUTHORISED USE ONLY** — For OSINT research and authorised use only. Do **not** use Ouser for
 > stalking, harassment or any unlawful tracking. You are solely responsible for
 > how you use it.
 
